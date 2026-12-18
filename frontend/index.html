@@ -7,8 +7,8 @@
     <title>ASTRA | Spatial Telemetry & Environmental Intelligence</title>
     <!-- Leaflet CSS for OpenStreetMap -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
     <!-- Chart.js for Real-Time Stream Oscilloscope -->
-     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -19,7 +19,7 @@
             <div class="brand-logo">A</div>
             <div class="brand-title">
                 <h1>ASTRA</h1>
-                <p>Advanced Spatial Telemetry & Real-Time Analytics — Concept Simulator</p>
+                <p>Advanced Spatial Telemetry & Real-Time Analytics — Live ML Engine</p>
             </div>
         </div>
         <div class="status-pill">
@@ -64,6 +64,11 @@
                     <div class="metric-box"><span>O₃ / CO</span><strong id="ui-co">0.9 ppm</strong></div>
                     <div class="metric-box"><span>Surface Temp</span><strong id="ui-temp">29.6 °C</strong></div>
                 </div>
+                <div class="metric-box"
+                    style="margin-top:8px; border-color:rgba(34,197,94,0.35); background:rgba(34,197,94,0.06); display:flex; justify-content:space-between; align-items:center;">
+                    <span>Local ML Predicted PM2.5</span>
+                    <strong id="ui-ml-pm25" style="color:var(--good);">-- µg/m³</strong>
+                </div>
             </div>
 
             <!-- Pillar 2: Soil & Vegetation -->
@@ -93,35 +98,33 @@
             <div id="map"></div>
 
             <div class="console-grid">
-                <!-- Live Dual-Line Chart -->
+                <!-- Live 3-Line Chart -->
                 <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
                     <div class="card-header" style="margin-bottom:4px;">
-                        <span>Real-Time EMA Noise Suppression (Raw vs. Filtered PM2.5)</span>
+                        <span>Real-Time EMA & Local ML Stream (PM2.5)</span>
                         <span style="color:var(--accent);">Up to 80% False-Alarm Reduction</span>
                     </div>
-                    <div style="flex:1; position:relative;">
+                    <div style="flex:1; position:relative; min-height:0;">
                         <canvas id="telemetryChart"></canvas>
                     </div>
                 </div>
 
-                <!-- Professor Concept Test Console -->
-                <div class="card">
-                    <div class="card-header">
-                        <span>Concept Simulation Controls (Click to Test)</span>
-                        <span>Multivariate AI</span>
+                <!-- Simulation & Timeline Recorder Console -->
+                <div class="card" style="overflow-y:auto;">
+                    <div class="card-header" style="margin-bottom:6px;">
+                        <span>Simulation & Timeline Recorder</span>
+                        <span id="rec-status" style="color:var(--muted);">Idle</span>
                     </div>
-                    <p style="font-size:11px; color:var(--muted);">
-                        Test how ASTRA differentiates a 1-sensor electrical glitch from a true multi-sensor
-                        environmental anomaly:
-                    </p>
-                    <div class="sim-buttons">
-                        <button id="btn-nom" class="active-nom" onclick="setSimMode('nominal')">1. Normal
-                            Stream</button>
-                        <button id="btn-gli" onclick="setSimMode('glitch')">2. Inject 1s Glitch</button>
-                        <button id="btn-ano" onclick="setSimMode('anomaly')">3. Multi-Sensor Hazard</button>
+                    <div class="sim-buttons" style="margin-top:4px;">
+                        <button id="btn-nom" class="active-nom" onclick="setSimMode('nominal')">1. Normal</button>
+                        <button id="btn-gli" onclick="setSimMode('glitch')">2. 1s Glitch</button>
+                        <button id="btn-ano" onclick="setSimMode('anomaly')">3. Hazard</button>
+                    </div>
+                    <div class="sim-buttons" style="margin-top:6px;">
+                        <button id="btn-rec" onclick="toggleRecording()">● Start Recording Timeline</button>
                     </div>
                     <div id="ui-alert-box" class="alert-box"
-                        style="background:rgba(34,197,94,0.08); border-color:rgba(34,197,94,0.3); color:#bbf7d0;">
+                        style="margin-top:8px; background:rgba(34,197,94,0.08); border-color:rgba(34,197,94,0.3); color:#bbf7d0;">
                         <strong>STATUS — NOMINAL:</strong> All spatial & environmental telemetry streams within
                         correlated baseline bounds.
                     </div>

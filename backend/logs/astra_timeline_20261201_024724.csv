@@ -1,0 +1,3 @@
+timestamp,lat,lon,mode,raw_pm25,ema_pm25,ml_pm25,no2,temp_c,evs_score,anomaly_state,note
+2026-12-01 02:47:23,28.453,77.25586,nominal,201.1,231.3,101.7,117.8,14.7,22,CRITICAL_ANOMALY,"Multivariate hazard confirmed: Simultaneous PM2.5, NO₂ & Thermal surge (Local ML estimate: 101.7 µg/m³)."
+2026-12-01 02:47:23,28.453,77.25586,nominal,204.1,225.3,101.7,118.4,14.9,22,CRITICAL_ANOMALY,"Multivariate hazard confirmed: Simultaneous PM2.5, NO₂ & Thermal surge (Local ML estimate: 101.7 µg/m³)."

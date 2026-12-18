@@ -1,0 +1,22 @@
+============================================================
+           ASTRA — ENVIRONMENTAL TELEMETRY REPORT           
+============================================================
+Location (Last)    : 28.57405° N, 77.21541° E
+Start Time         : 2026-12-01 02:47:30
+End Time           : 2026-12-01 02:47:31
+Duration           : 1 seconds (1 samples)
+
+--- SUMMARY STATISTICS ---
+Avg Raw PM2.5      : 199.9 µg/m³
+Avg ML Predicted   : 103.2 µg/m³
+Peak Spike         : 199.9 µg/m³ at 2026-12-01 02:47:30 (State: CRITICAL_ANOMALY)
+Glitches Suppressed: 0
+Critical Anomalies : 1
+
+--- SPIKE & ANOMALY EVENTS ---
+[2026-12-01 02:47:30] CRITICAL_ANOMALY | Raw: 199.9 | EMA: 175.6 | ML: 103.2 | Temp: 15.4°C
+
+--- FULL TIMELINE LOG ---
+Timestamp           | Raw   | EMA   | ML    | NO2  | Temp  | EVS | State
+--------------------------------------------------------------------------------
+2026-12-01 02:47:30 | 199.9 | 175.6 | 103.2 | 117.6 |  15.4 |  39 | CRITICAL_ANOMALY
